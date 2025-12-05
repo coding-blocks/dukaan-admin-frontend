@@ -35,7 +35,7 @@ class SearchInput extends React.Component {
         productsController.searchProducts({
             organization_id: this.props.organizationId,
             product_type_id: this.props.productTypeId,
-            description: this.state.searchInput
+            name: this.state.searchInput
         }).then((response) => {
             this.setState({
                 productSearchResults: response.data
@@ -69,7 +69,7 @@ class SearchInput extends React.Component {
                     onChange={this.handleChange}
                     value={this.state.selectedProducts}
                     getOptionLabel={(option) => {
-                        return option.description
+                        return option.name
                     }}
                     id="tags-standard"
                     disableCloseOnSelect
@@ -87,13 +87,13 @@ class SearchInput extends React.Component {
                                 style={{marginRight: 8}}
                                 checked={selected}
                             />
-                            {option.description}
+                            {option.name}
                         </React.Fragment>
                     )}
                     renderTags={(tagValue, getTagProps) =>
                     tagValue.map((option, index) => (
                         <Chip
-                            label={option.description}
+                            label={option.name}
                             {...getTagProps({ index })}
                             disabled={ (this.props.isEverUsed || this.props.isSubCategoryBulk) ? this.props.preFilledProducts.indexOf(option) !== -1 : ''}
                         />
