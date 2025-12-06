@@ -15,7 +15,7 @@ class ImageChooser extends React.Component {
 
   componentDidMount() {
     let images = [
-      'https://www.vidyamandir.com/assets/images/logo/think-iit-think-vmc-logo.png'
+      'https://minio.codingblocks.com/public/vmc_logo.jpeg'
     ];
 
     this.imagesHTML = images.map((url, index) => {
