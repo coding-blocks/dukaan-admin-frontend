@@ -51,8 +51,8 @@ class SearchInput extends React.Component {
 
     handleChange = (event, values) => {
         this.setState({
-            selectedProducts: (this.props.isEverUsed || this.props.isSubCategoryBulk) ? 
-                              [...this.props.preFilledProducts, ...values.filter((option) => this.props.preFilledProducts.indexOf(option) === -1 ) ] : 
+            selectedProducts: (this.props.isEverUsed || this.props.isSubCategoryBulk) ?
+                              [...(this.props.preFilledProducts || []), ...(values || []).filter((option) => (this.props.preFilledProducts || []).indexOf(option) === -1 ) ] :
                               values,
         }, () => {
             this.props.onProductsSelected(this.state.selectedProducts)
@@ -95,7 +95,7 @@ class SearchInput extends React.Component {
                         <Chip
                             label={option.name}
                             {...getTagProps({ index })}
-                            disabled={ (this.props.isEverUsed || this.props.isSubCategoryBulk) ? this.props.preFilledProducts.indexOf(option) !== -1 : ''}
+                            disabled={ (this.props.isEverUsed || this.props.isSubCategoryBulk) ? (this.props.preFilledProducts || []).indexOf(option) !== -1 : ''}
                         />
                         ))
                     }
@@ -119,7 +119,8 @@ SearchInput.propType = {
     productTypeId: PropTypes.number.isRequired,
     organizationId: PropTypes.number.isRequired,
     isEverUsed: PropTypes.bool.isRequired,
-    isSubCategoryBulk: PropTypes.bool
+    isSubCategoryBulk: PropTypes.bool,
+    preFilledProducts: PropTypes.array
 }
 
 export default SearchInput;
