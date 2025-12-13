@@ -3,13 +3,13 @@
  */
 
 const settings = {
-    domain: process.env.DOMAIN || "https://vmc-dukaan-admin.codingblocks.com",
+    domain: process.env.DOMAIN || "https://payments-admin.vidyamandir.com",
     client_id: process.env.CLIENT_ID || "2106494837",
     oneauth: {
         domain: process.env.ONEAUTH_URL || "http://account.codingblocks.com"
     },
     dukaan_backend: {
-        domain: process.env.API_URL || "https://vmc-dukaan.codingblocks.com"
+        domain: process.env.API_URL || "https://payments.vidyamandir.com"
     }
 }
 
