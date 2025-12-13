@@ -35,7 +35,7 @@ class SearchInput extends React.Component {
         productsController.searchProducts({
             organization_id: this.props.organizationId,
             product_type_id: this.props.productTypeId,
-            description: this.state.searchInput
+            name: this.state.searchInput
         }).then((response) => {
             this.setState({
                 productSearchResults: response.data
@@ -51,8 +51,8 @@ class SearchInput extends React.Component {
 
     handleChange = (event, values) => {
         this.setState({
-            selectedProducts: (this.props.isEverUsed || this.props.isSubCategoryBulk) ? 
-                              [...this.props.preFilledProducts, ...values.filter((option) => this.props.preFilledProducts.indexOf(option) === -1 ) ] : 
+            selectedProducts: (this.props.isEverUsed || this.props.isSubCategoryBulk) ?
+                              [...(this.props.preFilledProducts || []), ...(values || []).filter((option) => (this.props.preFilledProducts || []).indexOf(option) === -1 ) ] :
                               values,
         }, () => {
             this.props.onProductsSelected(this.state.selectedProducts)
@@ -69,7 +69,7 @@ class SearchInput extends React.Component {
                     onChange={this.handleChange}
                     value={this.state.selectedProducts}
                     getOptionLabel={(option) => {
-                        return option.description
+                        return option.name
                     }}
                     id="tags-standard"
                     disableCloseOnSelect
@@ -87,15 +87,15 @@ class SearchInput extends React.Component {
                                 style={{marginRight: 8}}
                                 checked={selected}
                             />
-                            {option.description}
+                            {option.name}
                         </React.Fragment>
                     )}
                     renderTags={(tagValue, getTagProps) =>
                     tagValue.map((option, index) => (
                         <Chip
-                            label={option.description}
+                            label={option.name}
                             {...getTagProps({ index })}
-                            disabled={ (this.props.isEverUsed || this.props.isSubCategoryBulk) ? this.props.preFilledProducts.indexOf(option) !== -1 : ''}
+                            disabled={ (this.props.isEverUsed || this.props.isSubCategoryBulk) ? (this.props.preFilledProducts || []).indexOf(option) !== -1 : ''}
                         />
                         ))
                     }
@@ -119,7 +119,8 @@ SearchInput.propType = {
     productTypeId: PropTypes.number.isRequired,
     organizationId: PropTypes.number.isRequired,
     isEverUsed: PropTypes.bool.isRequired,
-    isSubCategoryBulk: PropTypes.bool
+    isSubCategoryBulk: PropTypes.bool,
+    preFilledProducts: PropTypes.array
 }
 
 export default SearchInput;

@@ -159,6 +159,7 @@ fillTable = () => {
                                     <TableRow>
                                         <TableCell align="center" className={"red"}>IMAGE</TableCell>
                                         <TableCell align="center" className={"red"}>NAME</TableCell>
+                                        <TableCell align="center" className={"red"}>PRODUCT ID</TableCell>
                                         <TableCell align="center" className={"red"}>DESCRIPTION</TableCell>
                                         <TableCell align="center" className={"red"}>MRP</TableCell>
                                         <TableCell align="center" className={"red"}>LIST PRICE</TableCell>
@@ -177,6 +178,7 @@ fillTable = () => {
                                                 <img src={product.image_url} width="50" height="50" style={{objectFit: 'cover'}} alt={product.name} />
                                             </TableCell>
                                             <TableCell align="center">{product.name}</TableCell>
+                                            <TableCell align="center">{product.id}</TableCell>
                                             <TableCell align="center">{product.description}</TableCell>
                                             <TableCell align="center">{Formatter.formatCurrency(product.mrp)}</TableCell>
                                             <TableCell align="center">{Formatter.formatCurrency(product.list_price)}</TableCell>
