@@ -75,6 +75,14 @@ const getUserCartDetailsUrls = (data) => {
       ])
 }
 
+const getMyProfile = () => {
+  return axios.get(`/api/v2/admin/profile`);
+};
+
+const changeMyPassword = (data) => {
+  return axios.patch(`/api/v2/admin/profile/password`, data);
+};
+
 const handleLogout = () => {
   const response = new Promise((resolve, reject) => {
     axios
@@ -98,5 +106,7 @@ module.exports = {
   getUserByFromOneAuthByOneAuthId,
   updateUserDetails,
   getUserCartDetailsUrls,
-  handleLogout
+  handleLogout,
+  getMyProfile,
+  changeMyPassword
 };

@@ -168,11 +168,18 @@ class Layout extends React.Component {
                     height={48}
                     align="absmiddle"
                   />
-                  <Link href="https://account.codingblocks.com">
+                  <Link href="/admin/profile">
                     <a className="active name">Hi, {this.state.name}</a>
                   </Link>
                 </li>
               )}
+                {this.state.loggedIn && (
+                  <li className="nav-items pointer">
+                    <Link href="/admin/profile">
+                      <a>Profile</a>
+                    </Link>
+                  </li>
+                )}
                 {this.state.loggedIn && (
                   <li className="nav-items pointer">
                     <a href="/logout">
